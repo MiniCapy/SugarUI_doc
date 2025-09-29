@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SugarUI Documentation</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background-color: #0f0f0f;
+      color: #fff;
+      overflow-x: hidden;
+      position: relative;
+      height: 100%;
+    }
+
+    /* floating squares background */
+    .square {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      background: rgba(0, 255, 136, 0.15);
+      border-radius: 15px;
+      animation: float 8s infinite ease-in-out;
+    }
+
+    .square:nth-child(1) { top: 5%; left: 10%; animation-duration: 10s; }
+    .square:nth-child(2) { top: 20%; left: 70%; animation-duration: 9s; }
+    .square:nth-child(3) { top: 50%; left: 30%; animation-duration: 11s; }
+    .square:nth-child(4) { top: 75%; left: 80%; animation-duration: 8s; }
+    .square:nth-child(5) { top: 65%; left: 15%; animation-duration: 12s; }
+    .square:nth-child(6) { top: 90%; left: 50%; animation-duration: 10s; }
+    .square:nth-child(7) { top: 10%; left: 85%; animation-duration: 9s; }
+    .square:nth-child(8) { top: 40%; left: 5%; animation-duration: 13s; }
+    .square:nth-child(9) { top: 80%; left: 30%; animation-duration: 10s; }
+    .square:nth-child(10) { top: 25%; left: 50%; animation-duration: 11s; }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-30px) rotate(15deg); }
+      100% { transform: translateY(0) rotate(0deg); }
+    }
+
+    /* top bar */
+    header {
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(10px);
+      background: rgba(20, 20, 20, 0.6);
+      padding: 15px 30px;
+      font-size: 28px;
+      font-weight: bold;
+      text-align: center;
+      z-index: 10;
+    }
+
+    /* sugarUI gradient text */
+    .gradient-text {
+      background: linear-gradient(90deg, #00ff88, #00ffcc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 20px;
+      position: relative;
+      z-index: 5;
+    }
+
+    h2 {
+      border-left: 4px solid #00ff88;
+      padding-left: 10px;
+      color: #00ffcc;
+    }
+
+    pre {
+      background: #1a1a1a;
+      padding: 15px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+
+    code {
+      color: #ddd;
+      font-family: monospace;
+    }
+
+    /* buttons */
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      text-decoration: none;
+      color: white;
+      background: linear-gradient(90deg, #00ff88, #00cc66);
+      box-shadow: 0 0 15px rgba(0, 255, 136, 0.6);
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      filter: brightness(1.2);
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(0, 255, 136, 0.9);
+    }
+  </style>
+</head>
+<body>
+  <!-- floating background -->
+  <div class="square"></div>
+  <div class="square"></div>
+  <div class="square"></div>
+  <div class="square"></div>
+  <div class="square"></div>
+  <div class="square"></div>
+  <div class="square"></div>
+  <div class="square"></div>
+  <div class="square"></div>
+  <div class="square"></div>
+
+  <header>
+    <span class="gradient-text">SugarUI</span> Documentation
+  </header>
+
+  <main>
+    <p>
+      SugarUI is a simple Roblox UI library.  
+      <br>
+      📥 Download: 
+      <a href="https://raw.githubusercontent.com/MiniCapy/scripts/refs/heads/main/SugarUI" class="btn">Get SugarUI.lua</a>
+    </p>
+
+    <h2>Initialization</h2>
+    <pre><code>local sugarUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/MiniCapy/scripts/refs/heads/main/SugarUI"))()</code></pre>
+
+    <h2>Create Window</h2>
+    <pre><code>local window = sugarUI:CreateWindow("My Window", UDim2.new(0,300,0,200), nil, 12)</code></pre>
+
+    <h2>Add Button</h2>
+    <pre><code>window:AddButton("Click Me", function()
+    print("Button clicked!")
+end, 8)</code></pre>
+
+    <h2>Change Text Color</h2>
+    <pre><code>sugarUI:SetTextColor(window.Title, Color3.fromRGB(255, 0, 0))</code></pre>
+
+    <h2>Text Gradient</h2>
+    <pre><code>sugarUI:SetTextGradient(window.Title, Color3.fromRGB(0,255,0), Color3.fromRGB(0,0,255))</code></pre>
+
+    <h2>Full Example</h2>
+    <pre><code>local sugarUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/MiniCapy/scripts/refs/heads/main/SugarUI"))()
+
+local win = sugarUI:CreateWindow("Control Panel", UDim2.new(0,300,0,200), nil, 12)
+
+win:AddButton("Say Hello", function()
+    print("Hello from SugarUI!")
+end, 8)
+
+win:AddButton("Exit", function()
+    win.Frame:Destroy()
+end, 8)
+
+sugarUI:SetTextColor(win.Title, Color3.fromRGB(255, 50, 50))
+sugarUI:SetTextGradient(win.Title, Color3.fromRGB(0, 255, 0), Color3.fromRGB(0, 0, 255))</code></pre>
+  </main>
+</body>
+      </html>
